@@ -3,7 +3,7 @@
 
 Name:            cifs-utils
 Version:         6.8
-Release:         2%{pre_release}%{?dist}
+Release:         3%{pre_release}%{?dist}
 Summary:         Utilities for mounting and managing CIFS mounts
 
 Group:           System Environment/Daemons
@@ -19,6 +19,29 @@ Requires(preun): /usr/sbin/alternatives
 
 Source0:         https://download.samba.org/pub/linux-cifs/cifs-utils/%{name}-%{version}.tar.bz2
 Patch0:          cifs-utils-rst2man-3.patch
+Patch1:          0001-docs-cleanup-rst-formating.patch
+Patch2:          0002-mount.cifs.rst-document-new-no-handlecache-mount-opt.patch
+Patch3:          0003-manpage-update-mount.cifs-manpage-with-info-about-rd.patch
+Patch4:          0004-checkopts-add-python-script-to-cross-check-mount-opt.patch
+Patch5:          0005-mount.cifs.rst-document-missing-options-correct-wron.patch
+Patch6:          0006-checkopts-report-duplicated-options-in-man-page.patch
+Patch7:          0007-mount.cifs.rst-more-cleanups.patch
+Patch8:          0008-mount.cifs.rst-document-vers-3-mount-option.patch
+Patch9:          0009-mount.cifs.rst-document-vers-3.02-mount-option.patch
+Patch10:         0010-cifs-Allow-DNS-resolver-key-to-expire.patch
+Patch11:         0011-mount.cifs-be-more-verbose-and-helpful-regarding-mou.patch
+Patch12:         0012-Update-mount.cifs-with-vers-default-mount-option-and.patch
+Patch13:         0013-mount.cifs.rst-update-vers-3.1.1-option-description.patch
+Patch14:         0014-getcifsacl-Do-not-go-to-parse_sec_desc-if-getxattr-f.patch
+Patch15:         0015-getcifsacl-Improve-help-usage-and-add-h-option.patch
+Patch16:         0016-setcifsacl-fix-adding-ACE-when-owner-sid-in-unexpect.patch
+Patch17:         0017-cifs.upcall-fix-a-compiler-warning.patch
+Patch18:         0018-mount.cifs-Add-various-missing-parms-from-the-help-t.patch
+Patch19:         0019-mount.cifs-add-more-options-to-help-message.patch
+Patch20:         0020-mount.cifs-detect-GMT-format-of-snapshot-version.patch
+Patch21:         0021-Update-man-page-for-mount.cifs-to-add-new-options.patch
+Patch22:         0022-mount.cifs.rst-mention-kernel-version-for-snapshots.patch
+Patch23:         0023-Fix-authors-and-maintainers.patch
 
 %description
 The SMB/CIFS protocol is a standard file sharing protocol widely deployed
@@ -54,6 +77,29 @@ provide these credentials to the kernel automatically at login.
 %prep
 %setup -q -n %{name}-%{version}%{pre_release}
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
 
 %build
 autoreconf -i
@@ -107,6 +153,32 @@ fi
 %{_mandir}/man8/pam_cifscreds.8.gz
 
 %changelog
+* Thu Dec 12 2019 Sachin Prabhu <sprabhu@redhat.com> - 6.8-3
+- Add manual gating tests
+- docs: cleanup rst formating
+- mount.cifs.rst: document new (no)handlecache mount option
+- manpage: update mount.cifs manpage with info about rdma option
+- checkopts: add python script to cross check mount options
+- mount.cifs.rst: document missing options, correct wrong ones
+- checkopts: report duplicated options in man page
+- mount.cifs.rst: more cleanups
+- mount.cifs.rst: document vers=3 mount option
+- mount.cifs.rst: document vers=3.02 mount option
+- cifs: Allow DNS resolver key to expire
+- mount.cifs: be more verbose and helpful regarding mount errors
+- Update mount.cifs with vers=default mount option and SMBv3.0.2
+- mount.cifs.rst: update vers=3.1.1 option description
+- getcifsacl: Do not go to parse_sec_desc if getxattr fails.
+- getcifsacl: Improve help usage and add -h option.
+- setcifsacl: fix adding ACE when owner sid in unexpected location
+- cifs.upcall: fix a compiler warning
+- mount.cifs Add various missing parms from the help text
+- mount.cifs: add more options to help message
+- mount.cifs: detect GMT format of snapshot version
+- Update man page for mount.cifs to add new options
+- mount.cifs.rst: mention kernel version for snapshots
+- Fix authors and maintainers
+
 * Tue Jul 17 2018 Alexander Bokovoy <abokovoy@redhat.com> - 6.8-2
 - Use Python 3 version of rst2man utility for generating man pages
 
