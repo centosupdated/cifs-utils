@@ -2,7 +2,7 @@
 %define pre_release %nil
 
 Name:            cifs-utils
-Version:         6.14
+Version:         7.0
 Release:         1%{pre_release}%{?dist}
 Summary:         Utilities for mounting and managing CIFS mounts
 
@@ -124,6 +124,10 @@ about CIFS mount.
 %{_mandir}/man1/smbinfo.*
 
 %changelog
+* Mon Jan 30 2023 Pavel Filipenský <pfilipen@redhat.com> - 7.0-1
+- Update to cifs-utils-7.0
+- Resolves: rhbz#2163303
+
 * Wed Feb 02 2022 Alexander Bokovoy <abokovoy@redhat.com> - 6.14
 - Update to v6.14 release
 - Resolves: rhbz#1925956
